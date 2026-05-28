@@ -1,0 +1,24 @@
+{
+  "version": "2026.05.27",
+  "lastReviewed": "2026-05-27",
+  "reviewAfter": "2026-08-27",
+  "sources": [
+    {
+      "name": "CMHC mortgage loan insurance",
+      "url": "https://www.cmhc-schl.gc.ca/"
+    },
+    {
+      "name": "Government of Canada mortgage qualifier guidance",
+      "url": "https://www.canada.ca/"
+    },
+    {
+      "name": "Provincial land transfer tax and registration fee pages",
+      "url": "https://www.canada.ca/"
+    }
+  ],
+  "ruleGroups": {
+    "cmhc": "Default insurance premium brackets and insured price cap reviewed for educational estimates.",
+    "stressTest": "Qualifying rate uses the greater of contract rate plus 2.00 percentage points or 5.25%.",
+    "landTransferTax": "Provincial and selected municipal land transfer tax rules are simplified estimates."
+  }
+}

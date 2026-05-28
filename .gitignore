@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.py[cod]
+mortgage_calculator/.venv/
+mortgage_calculator/__pycache__/
+web/node_modules/
+web/dist/
+web/*.tsbuildinfo
+.git-codex/

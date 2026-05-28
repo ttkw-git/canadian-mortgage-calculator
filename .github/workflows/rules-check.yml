@@ -1,0 +1,34 @@
+name: Automated rules check
+
+on:
+  schedule:
+    - cron: "0 9 1 * *"   # 9am UTC on the 1st of every month
+  workflow_dispatch:        # also runnable manually from the Actions tab
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install script dependencies
+        working-directory: scripts
+        run: npm install
+
+      - name: Run rules check
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/check-rules.mjs
